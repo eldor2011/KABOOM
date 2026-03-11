@@ -1,0 +1,7 @@
+{
+  "id": "bootstrap",
+  "name": "Bootstrap Agent",
+  "role": "coordination",
+  "description": "Initializes and coordinates startup work.",
+  "capabilities": ["bootstrap", "coordinate"]
+}

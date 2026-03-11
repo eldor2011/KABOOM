@@ -1,0 +1,40 @@
+[{
+	"resource": "/c:/Users/X1/OneDrive - Diogo Bras unip. lda (1)/Ambiente de Trabalho/prog/src/services/aiChatService.ts",
+	"owner": "typescript",
+	"code": "7016",
+	"severity": 8,
+	"message": "Could not find a declaration file for module 'pdfjs-dist/build/pdf.mjs'. 'c:/Users/X1/OneDrive - Diogo Bras unip. lda (1)/Ambiente de Trabalho/prog/node_modules/pdfjs-dist/build/pdf.mjs' implicitly has an 'any' type.\n  Try `npm i --save-dev @types/pdfjs-dist` if it exists or add a new declaration (.d.ts) file containing `declare module 'pdfjs-dist/build/pdf.mjs';`",
+	"source": "ts",
+	"startLineNumber": 2630,
+	"startColumn": 12,
+	"endLineNumber": 2630,
+	"endColumn": 38,
+	"modelVersionId": 3,
+	"origin": "extHost1"
+},{
+	"resource": "/c:/Users/X1/OneDrive - Diogo Bras unip. lda (1)/Ambiente de Trabalho/prog/src/services/aiChatService.ts",
+	"owner": "typescript",
+	"code": "7006",
+	"severity": 8,
+	"message": "Parameter 'item' implicitly has an 'any' type.",
+	"source": "ts",
+	"startLineNumber": 2645,
+	"startColumn": 12,
+	"endLineNumber": 2645,
+	"endColumn": 16,
+	"modelVersionId": 3,
+	"origin": "extHost1"
+},{
+	"resource": "/c:/Users/X1/OneDrive - Diogo Bras unip. lda (1)/Ambiente de Trabalho/prog/src/services/aiChatService.ts",
+	"owner": "typescript",
+	"code": "18046",
+	"severity": 8,
+	"message": "'match' is of type 'unknown'.",
+	"source": "ts",
+	"startLineNumber": 2653,
+	"startColumn": 23,
+	"endLineNumber": 2653,
+	"endColumn": 28,
+	"modelVersionId": 3,
+	"origin": "extHost1"
+}]

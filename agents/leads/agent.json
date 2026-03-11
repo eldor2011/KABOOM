@@ -1,0 +1,7 @@
+{
+  "id": "leads",
+  "name": "Leads Agent",
+  "role": "sales",
+  "description": "Tracks lead qualification and outreach tasks.",
+  "capabilities": ["lead-qualify", "lead-followup"]
+}

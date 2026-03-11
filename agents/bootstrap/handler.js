@@ -1,0 +1,51 @@
+const DEFAULT_LOG_INTERVAL_MS = 30_000;
+
+let lastHeartbeatLogAt = 0;
+
+module.exports = {
+  async handleTask(task, context) {
+    const queueStats = context.orchestrator.queue.getStats();
+
+    console.log(
+      `[bootstrap] received task ${task.id} (${task.type}); pending=${queueStats.pending} active=${queueStats.active}`
+    );
+
+    return {
+      agentId: context.agent.id,
+      taskId: task.id,
+      accepted: true,
+      queue: queueStats
+    };
+  },
+
+  async onHeartbeat(beat, context) {
+    const intervalMs = resolveLogInterval();
+    const beatTime = Date.parse(beat.timestamp);
+
+    if (Number.isNaN(beatTime) || beatTime - lastHeartbeatLogAt < intervalMs) {
+      return null;
+    }
+
+    lastHeartbeatLogAt = beatTime;
+
+    const queueStats = context.orchestrator.queue.getStats();
+    console.log(
+      `[bootstrap] heartbeat ${beat.sequence} at ${beat.timestamp}; checking tasks pending=${queueStats.pending} active=${queueStats.active}`
+    );
+
+    return {
+      beat: beat.sequence,
+      queue: queueStats
+    };
+  }
+};
+
+function resolveLogInterval() {
+  const rawValue = Number(process.env.BOOTSTRAP_HEARTBEAT_LOG_MS);
+
+  if (Number.isFinite(rawValue) && rawValue > 0) {
+    return rawValue;
+  }
+
+  return DEFAULT_LOG_INTERVAL_MS;
+}

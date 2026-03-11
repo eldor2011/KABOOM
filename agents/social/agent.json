@@ -1,0 +1,7 @@
+{
+  "id": "social",
+  "name": "Social Agent",
+  "role": "marketing",
+  "description": "Handles social media planning and campaign tasks.",
+  "capabilities": ["social-plan", "social-publish"]
+}

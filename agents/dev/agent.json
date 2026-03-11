@@ -1,0 +1,7 @@
+{
+  "id": "dev",
+  "name": "Development Agent",
+  "role": "engineering",
+  "description": "Handles implementation and technical execution tasks.",
+  "capabilities": ["build", "test", "deploy"]
+}

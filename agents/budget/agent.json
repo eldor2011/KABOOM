@@ -1,0 +1,12 @@
+{
+  "id": "budget",
+  "name": "BudgetAgent",
+  "role": "renovation-budgeting",
+  "description": "Generates renovation budgets, calculates quantities, and returns structured budget output.",
+  "capabilities": [
+    "budget",
+    "renovation-budget",
+    "quantity-calculation",
+    "structured-budget-output"
+  ]
+}
