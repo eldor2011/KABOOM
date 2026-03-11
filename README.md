@@ -1,14 +1,15 @@
 # KABOOM Multi-Agent Runtime
 
-This repository now includes a small Node.js runtime for a modular multi-agent system.
+This repository contains a small Node.js runtime for a modular multi-agent system.
 
 ## What is included
 
 - Agent discovery from the [`agents`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents) folder
 - A simple in-memory task queue
+- JSON persistence for queued, active, completed, and failed tasks
 - A heartbeat loop for liveness tracking
 - A basic orchestrator that assigns tasks to agents
-- Documentation for structure and extension points
+- Documentation in [`docs`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/docs)
 
 ## Project structure
 
@@ -19,40 +20,35 @@ agents/
   dev/
   leads/
   social/
-src/
-  core/
-    AgentOrchestrator.js
-    AgentRegistry.js
-    HeartbeatLoop.js
-    TaskQueue.js
-  loaders/
-    agentLoader.js
-  index.js
+core/
+  AgentOrchestrator.js
+  AgentRegistry.js
+  HeartbeatLoop.js
+  TaskQueue.js
+  agentLoader.js
+docs/
+  AGENT_RUNTIME.md
+  SETUP.md
+index.js
 AGENTS.md
 SYSTEM_ARCHITECTURE.md
 ```
+
+## Recommended Git workflow
+
+Work on the `agent-system` branch instead of directly on `master` so agent-runtime changes stay isolated from the stable baseline.
 
 ## Agent registration
 
 Top-level folders under `agents/` are registered automatically.
 
-You can optionally add an `agent.json` file to make registration explicit:
-
-```json
-{
-  "id": "dev",
-  "name": "Development Agent",
-  "role": "implementation",
-  "description": "Handles engineering tasks",
-  "capabilities": ["build", "test", "deploy"]
-}
-```
-
-You can also add `handler.js` inside an agent folder:
+Each agent must expose an `agent.js` module:
 
 ```js
 module.exports = {
-  async handleTask(task, context) {
+  name: "DevAgent",
+  description: "Handles engineering tasks",
+  async run(task, context) {
     return {
       agentId: context.agent.id,
       taskType: task.type,
@@ -65,7 +61,9 @@ module.exports = {
 };
 ```
 
-The bootstrap agent now includes a real [`handler.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/bootstrap/handler.js) that:
+The loader dynamically scans each top-level folder inside [`agents`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents), loads `agent.js`, validates `name`, `description`, and `run(task, context)`, and registers the agent automatically.
+
+The bootstrap agent now includes a real [`agent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/bootstrap/agent.js) that:
 
 - Logs its own heartbeat every 30 seconds
 - Checks queue state on each logged heartbeat
@@ -73,13 +71,13 @@ The bootstrap agent now includes a real [`handler.js`](/c:/Users/X1/OneDrive%20-
 
 You can override the 30-second log cadence for local testing with `BOOTSTRAP_HEARTBEAT_LOG_MS`.
 
-The budget agent is implemented with [`BudgetAgent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/BudgetAgent.js) and registered automatically through [`agent.json`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/agent.json) plus [`handler.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/handler.js). It is responsible for:
+The budget agent is implemented with [`BudgetAgent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/BudgetAgent.js) and exposed through [`agent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/agent.js). It is responsible for:
 
 - Generating renovation budgets
 - Calculating quantities from room dimensions and openings
 - Returning structured budget output with quantities, line items, and totals
 
-Nested agent folders are only registered when they contain `agent.json` or `handler.js`. This keeps accidental empty subfolders from becoming agents.
+Only folders with a valid `agent.js` export are registered.
 
 ## Run
 
@@ -95,6 +93,14 @@ For a long-running process:
 npm run watch
 ```
 
+## Queue persistence
+
+The task queue now persists to [`data/task-queue.json`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/data/task-queue.json).
+
+- Pending tasks survive process restarts
+- Running tasks are re-queued on the next startup
+- Completed and failed tasks are stored as execution history
+
 ## Runtime flow
 
 1. Load agents from `agents/`
@@ -102,10 +108,11 @@ npm run watch
 3. Start the queue worker
 4. Start the heartbeat loop
 5. Submit tasks to the orchestrator
-6. Resolve a target agent and execute its handler
+6. Resolve a target agent and execute its `run(task, context)` function
 
 ## Notes
 
-- The queue is intentionally in-memory and single-process.
-- The default agent handler is a stub that acknowledges work.
+- The queue is single-process and persisted locally in JSON.
+- The default non-specialized agents currently return simple acknowledgement payloads.
 - This is a foundation for a larger multi-agent system, not a full distributed runtime.
+- The current runtime is JavaScript/CommonJS. TypeScript can be introduced next once the module boundaries stabilize.

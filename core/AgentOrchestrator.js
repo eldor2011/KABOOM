@@ -12,8 +12,8 @@ class AgentOrchestrator extends EventEmitter {
     return agents.map((agent) => this.registry.register(agent));
   }
 
-  start() {
-    this.queue.start((task) => this.#runTask(task));
+  async start() {
+    await this.queue.start((task) => this.#runTask(task));
     this.heartbeat.start((beat) => this.#runHeartbeat(beat));
     this.emit("started", this.getSnapshot());
   }
@@ -54,7 +54,7 @@ class AgentOrchestrator extends EventEmitter {
     this.emit("taskAssigned", { task, agent });
 
     try {
-      const result = await agent.handleTask(task, {
+      const result = await agent.run(task, {
         agent,
         registry: this.registry,
         orchestrator: this

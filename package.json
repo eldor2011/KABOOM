@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "description": "Minimal Node.js multi-agent orchestration runtime",
-  "main": "src/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "watch": "node src/index.js --watch"
+    "start": "node index.js",
+    "watch": "node index.js --watch"
   },
   "engines": {
     "node": ">=18"

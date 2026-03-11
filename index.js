@@ -3,19 +3,36 @@ const path = require("node:path");
 const { AgentOrchestrator } = require("./core/AgentOrchestrator");
 const { AgentRegistry } = require("./core/AgentRegistry");
 const { HeartbeatLoop } = require("./core/HeartbeatLoop");
+const { JsonTaskStore } = require("./core/JsonTaskStore");
 const { TaskQueue } = require("./core/TaskQueue");
-const { loadAgents } = require("./loaders/agentLoader");
+const { loadAgents } = require("./core/agentLoader");
 
 async function createRuntime(options = {}) {
   const agentsDir = path.resolve(options.agentsDir || path.join(process.cwd(), "agents"));
+  const queueFilePath = path.resolve(
+    options.queueFilePath || path.join(process.cwd(), "data", "task-queue.json")
+  );
   const registry = new AgentRegistry();
-  const queue = new TaskQueue({ concurrency: options.concurrency || 1 });
+  const queueStore = new JsonTaskStore({ filePath: queueFilePath });
+  const queue = new TaskQueue({
+    concurrency: options.concurrency || 1,
+    store: queueStore
+  });
   const heartbeat = new HeartbeatLoop({ intervalMs: options.heartbeatMs || 2000 });
   const orchestrator = new AgentOrchestrator({ registry, queue, heartbeat });
   const agents = await loadAgents(agentsDir);
 
   orchestrator.registerAgents(agents);
-  return { agentsDir, agents, orchestrator, registry, queue, heartbeat };
+  return {
+    agentsDir,
+    agents,
+    orchestrator,
+    registry,
+    queue,
+    queueStore,
+    queueFilePath,
+    heartbeat
+  };
 }
 
 async function main() {
@@ -25,7 +42,7 @@ async function main() {
   wireRuntimeLogging(runtime.orchestrator);
 
   console.log(`[runtime] loaded ${runtime.agents.length} agents from ${runtime.agentsDir}`);
-  runtime.orchestrator.start();
+  await runtime.orchestrator.start();
 
   if (runtime.agents.length === 0) {
     console.log("[runtime] no agents discovered");
@@ -94,5 +111,6 @@ module.exports = {
   AgentOrchestrator,
   AgentRegistry,
   HeartbeatLoop,
+  JsonTaskStore,
   TaskQueue
 };

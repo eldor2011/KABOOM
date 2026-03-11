@@ -3,7 +3,11 @@ const DEFAULT_LOG_INTERVAL_MS = 30_000;
 let lastHeartbeatLogAt = 0;
 
 module.exports = {
-  async handleTask(task, context) {
+  name: "BootstrapAgent",
+  description: "Monitors runtime health and checks the task queue for pending work.",
+  capabilities: ["bootstrap", "coordinate"],
+
+  async run(task, context) {
     const queueStats = context.orchestrator.queue.getStats();
 
     console.log(

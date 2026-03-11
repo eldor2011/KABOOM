@@ -11,8 +11,8 @@ class AgentRegistry extends EventEmitter {
       throw new TypeError("AgentRegistry.register requires an agent with an id.");
     }
 
-    if (typeof agent.handleTask !== "function") {
-      throw new TypeError(`Agent "${agent.id}" is missing a handleTask function.`);
+    if (typeof agent.run !== "function") {
+      throw new TypeError(`Agent "${agent.id}" is missing a run function.`);
     }
 
     const normalizedAgent = {
@@ -116,7 +116,7 @@ class AgentRegistry extends EventEmitter {
     return this.list().map((agent) => ({
       id: agent.id,
       name: agent.name,
-      role: agent.role,
+      description: agent.description,
       status: agent.status,
       capabilities: agent.capabilities,
       lastHeartbeatAt: agent.lastHeartbeatAt,
