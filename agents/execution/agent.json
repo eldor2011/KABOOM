@@ -1,0 +1,10 @@
+{
+  "id": "execution",
+  "name": "ExecutionAgent",
+  "description": "Executes generic system actions, persists outputs, emits events, and creates follow-up tasks.",
+  "capabilities": [
+    "persist_output",
+    "emit_event",
+    "create_followup_task"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:01:39.385Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "goal-porto",
+      "type": "goal",
+      "targetAgentId": null,
+      "payload": {
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T16:01:39.333Z",
+      "startedAt": "2026-03-11T16:01:39.334Z",
+      "completedAt": "2026-03-11T16:01:39.340Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773244899340-4bdc9c",
+      "type": "generate_social_post",
+      "targetAgentId": "social",
+      "payload": {
+        "channel": "instagram",
+        "objective": "Generate a social post for the goal.",
+        "location": "Porto",
+        "sourceGoalTaskId": "goal-porto",
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T16:01:39.340Z",
+      "startedAt": "2026-03-11T16:01:39.353Z",
+      "completedAt": "2026-03-11T16:01:39.355Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773244899340-898c4c",
+      "type": "schedule_social_post",
+      "targetAgentId": "social",
+      "payload": {
+        "channel": "instagram",
+        "objective": "Schedule the generated social post.",
+        "location": "Porto",
+        "sourceGoalTaskId": "goal-porto",
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T16:01:39.340Z",
+      "startedAt": "2026-03-11T16:01:39.360Z",
+      "completedAt": "2026-03-11T16:01:39.362Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773244899340-b363f4",
+      "type": "search_leads",
+      "targetAgentId": "leads",
+      "payload": {
+        "objective": "Search for renovation leads related to the goal.",
+        "location": "Porto",
+        "sourceGoalTaskId": "goal-porto",
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T16:01:39.340Z",
+      "startedAt": "2026-03-11T16:01:39.368Z",
+      "completedAt": "2026-03-11T16:01:39.371Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773244899340-d49135",
+      "type": "store_leads",
+      "targetAgentId": "leads",
+      "payload": {
+        "objective": "Store the discovered leads.",
+        "location": "Porto",
+        "sourceGoalTaskId": "goal-porto",
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T16:01:39.340Z",
+      "startedAt": "2026-03-11T16:01:39.376Z",
+      "completedAt": "2026-03-11T16:01:39.378Z"
+    }
+  ],
+  "failed": []
+}

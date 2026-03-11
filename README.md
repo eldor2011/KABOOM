@@ -9,6 +9,7 @@ This repository contains a small Node.js runtime for a modular multi-agent syste
 - JSON persistence for queued, active, completed, and failed tasks
 - A heartbeat loop for liveness tracking
 - A basic orchestrator that assigns tasks to agents
+- An in-memory event bus for runtime and domain events
 - Documentation in [`docs`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/docs)
 
 ## Project structure
@@ -23,6 +24,7 @@ agents/
 core/
   AgentOrchestrator.js
   AgentRegistry.js
+  EventBus.js
   HeartbeatLoop.js
   TaskQueue.js
   agentLoader.js
@@ -62,6 +64,8 @@ module.exports = {
 ```
 
 The loader dynamically scans each top-level folder inside [`agents`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents), loads `agent.js`, validates `name`, `description`, and `run(task, context)`, and registers the agent automatically.
+
+Agents can also optionally export `subscribe(context)` to register event handlers against the shared event bus.
 
 The bootstrap agent now includes a real [`agent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/bootstrap/agent.js) that:
 
@@ -105,10 +109,25 @@ The task queue now persists to [`data/task-queue.json`](/c:/Users/X1/OneDrive%20
 
 1. Load agents from `agents/`
 2. Register them in the registry
-3. Start the queue worker
-4. Start the heartbeat loop
-5. Submit tasks to the orchestrator
-6. Resolve a target agent and execute its `run(task, context)` function
+3. Register event subscriptions through the shared event bus
+4. Start the queue worker
+5. Start the heartbeat loop
+6. Submit tasks to the orchestrator
+7. Resolve a target agent and execute its `run(task, context)` function
+
+## Event bus
+
+The event bus is available to every agent through `context.eventBus`.
+
+```js
+context.eventBus.on("budget_created", async (payload) => {
+  context.logger.info(`budget created for ${payload.projectId}`);
+});
+
+await context.eventBus.emit("budget_created", {
+  projectId: "123"
+});
+```
 
 ## Notes
 

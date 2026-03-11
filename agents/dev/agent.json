@@ -1,7 +1,14 @@
 {
   "id": "dev",
-  "name": "Development Agent",
-  "role": "engineering",
-  "description": "Handles implementation and technical execution tasks.",
-  "capabilities": ["build", "test", "deploy"]
+  "name": "DevAgent",
+  "role": "engineering-analysis",
+  "description": "Inspects the runtime, identifies weaknesses, and proposes structured engineering improvements.",
+  "capabilities": [
+    "analyze_codebase",
+    "suggest_improvement",
+    "create_refactor_plan",
+    "build",
+    "test",
+    "deploy"
+  ]
 }

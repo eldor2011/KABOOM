@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:05:01.610Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "budget-event-test",
+      "type": "renovation-budget",
+      "targetAgentId": "budget",
+      "payload": {
+        "projectId": "123",
+        "projectName": "Event Bus Check",
+        "areaSqm": 30
+      },
+      "createdAt": "2026-03-11T16:05:01.594Z",
+      "startedAt": "2026-03-11T16:05:01.594Z",
+      "completedAt": "2026-03-11T16:05:01.606Z"
+    }
+  ],
+  "failed": []
+}

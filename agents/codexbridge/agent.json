@@ -1,0 +1,6 @@
+{
+  "id": "codexbridge",
+  "name": "CodexBridgeAgent",
+  "description": "Prepares Codex-ready implementation jobs from stored proposal outputs.",
+  "capabilities": ["prepare_codex_job", "build_implementation_job"]
+}

@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T17:01:31.549Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "planner-marketing-check",
+      "type": "goal",
+      "targetAgentId": null,
+      "payload": {
+        "goal": "Generate marketing for a renovation project in Porto"
+      },
+      "createdAt": "2026-03-11T17:01:31.261Z",
+      "startedAt": "2026-03-11T17:01:31.261Z",
+      "completedAt": "2026-03-11T17:01:31.269Z"
+    },
+    {
+      "status": "completed",
+      "id": "planner-software-check",
+      "type": "goal",
+      "targetAgentId": null,
+      "payload": {
+        "goal": "Improve runtime architecture and optimize code quality"
+      },
+      "createdAt": "2026-03-11T17:01:31.261Z",
+      "startedAt": "2026-03-11T17:01:31.289Z",
+      "completedAt": "2026-03-11T17:01:31.293Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491268-5e875f",
+      "type": "generate_social_post",
+      "targetAgentId": "social",
+      "payload": {
+        "channel": "instagram",
+        "objective": "Generate a social post for the goal.",
+        "location": "Porto",
+        "sourceGoalTaskId": "planner-marketing-check",
+        "goal": "Generate marketing for a renovation project in Porto",
+        "generationReason": "the goal includes \"marketing\" and needs social content generation"
+      },
+      "createdAt": "2026-03-11T17:01:31.268Z",
+      "startedAt": "2026-03-11T17:01:31.305Z",
+      "completedAt": "2026-03-11T17:01:31.309Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491269-6e2cee",
+      "type": "schedule_social_post",
+      "targetAgentId": "social",
+      "payload": {
+        "channel": "instagram",
+        "objective": "Schedule the generated social post.",
+        "location": "Porto",
+        "sourceGoalTaskId": "planner-marketing-check",
+        "goal": "Generate marketing for a renovation project in Porto",
+        "generationReason": "the goal includes \"marketing\" and needs social distribution scheduling"
+      },
+      "createdAt": "2026-03-11T17:01:31.269Z",
+      "startedAt": "2026-03-11T17:01:31.315Z",
+      "completedAt": "2026-03-11T17:01:31.317Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491269-e7863f",
+      "type": "search_leads",
+      "targetAgentId": "leads",
+      "payload": {
+        "objective": "Search for renovation leads related to the goal.",
+        "location": "Porto",
+        "sourceGoalTaskId": "planner-marketing-check",
+        "goal": "Generate marketing for a renovation project in Porto",
+        "generationReason": "the goal includes marketing/lead generation and needs lead discovery"
+      },
+      "createdAt": "2026-03-11T17:01:31.269Z",
+      "startedAt": "2026-03-11T17:01:31.322Z",
+      "completedAt": "2026-03-11T17:01:31.326Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491269-085737",
+      "type": "store_leads",
+      "targetAgentId": "leads",
+      "payload": {
+        "objective": "Store the discovered leads.",
+        "location": "Porto",
+        "sourceGoalTaskId": "planner-marketing-check",
+        "goal": "Generate marketing for a renovation project in Porto",
+        "generationReason": "the goal includes marketing/lead generation and needs lead persistence"
+      },
+      "createdAt": "2026-03-11T17:01:31.269Z",
+      "startedAt": "2026-03-11T17:01:31.331Z",
+      "completedAt": "2026-03-11T17:01:31.334Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491292-9d567c",
+      "type": "analyze_codebase",
+      "targetAgentId": "dev",
+      "payload": {
+        "objective": "Inspect the current runtime and code structure.",
+        "location": null,
+        "sourceGoalTaskId": "planner-software-check",
+        "goal": "Improve runtime architecture and optimize code quality",
+        "generationReason": "the goal matches software improvement terms: improve runtime, architecture, optimize, code quality"
+      },
+      "createdAt": "2026-03-11T17:01:31.292Z",
+      "startedAt": "2026-03-11T17:01:31.342Z",
+      "completedAt": "2026-03-11T17:01:31.353Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491292-1751ff",
+      "type": "suggest_improvement",
+      "targetAgentId": "dev",
+      "payload": {
+        "objective": "Suggest concrete improvements for the current runtime.",
+        "location": null,
+        "sourceGoalTaskId": "planner-software-check",
+        "goal": "Improve runtime architecture and optimize code quality",
+        "generationReason": "the goal matches software improvement terms: improve runtime, architecture, optimize, code quality"
+      },
+      "createdAt": "2026-03-11T17:01:31.292Z",
+      "startedAt": "2026-03-11T17:01:31.361Z",
+      "completedAt": "2026-03-11T17:01:31.369Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491293-095dbd",
+      "type": "create_refactor_plan",
+      "targetAgentId": "dev",
+      "payload": {
+        "objective": "Create a structured refactor plan for the current runtime.",
+        "location": null,
+        "sourceGoalTaskId": "planner-software-check",
+        "goal": "Improve runtime architecture and optimize code quality",
+        "generationReason": "the goal matches software improvement terms: improve runtime, architecture, optimize, code quality"
+      },
+      "createdAt": "2026-03-11T17:01:31.293Z",
+      "startedAt": "2026-03-11T17:01:31.379Z",
+      "completedAt": "2026-03-11T17:01:31.387Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491352-f901b3",
+      "type": "critique_analysis",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491349-539f7e",
+        "analysisType": "analyze_codebase"
+      },
+      "createdAt": "2026-03-11T17:01:31.352Z",
+      "startedAt": "2026-03-11T17:01:31.399Z",
+      "completedAt": "2026-03-11T17:01:31.409Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491369-d25d1c",
+      "type": "prioritize_improvements",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491366-64cf6b",
+        "analysisType": "suggest_improvement"
+      },
+      "createdAt": "2026-03-11T17:01:31.369Z",
+      "startedAt": "2026-03-11T17:01:31.422Z",
+      "completedAt": "2026-03-11T17:01:31.432Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491387-97d028",
+      "type": "prioritize_improvements",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491384-456929",
+        "analysisType": "create_refactor_plan"
+      },
+      "createdAt": "2026-03-11T17:01:31.387Z",
+      "startedAt": "2026-03-11T17:01:31.444Z",
+      "completedAt": "2026-03-11T17:01:31.450Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491408-362301",
+      "type": "create_proposal",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491404-470159",
+        "analysisType": "critique_analysis",
+        "priorityFindings": [
+          {
+            "id": "missing-tests",
+            "severity": "high",
+            "title": "No automated test suite is present",
+            "details": "The repository has runtime logic for queueing, goals, events, and agents but no tests directory or verification harness."
+          },
+          {
+            "id": "single-process-queue",
+            "severity": "medium",
+            "title": "Queue persistence is local and single-process",
+            "details": "Task and goal persistence are JSON-file based, which is simple but not safe for concurrent workers or cross-process coordination."
+          }
+        ],
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.408Z",
+      "startedAt": "2026-03-11T17:01:31.462Z",
+      "completedAt": "2026-03-11T17:01:31.472Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491408-8070f7",
+      "type": "decompose_recommendation",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491404-470159",
+        "analysisType": "critique_analysis",
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.408Z",
+      "startedAt": "2026-03-11T17:01:31.482Z",
+      "completedAt": "2026-03-11T17:01:31.490Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491432-81d81e",
+      "type": "create_proposal",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491427-0906f5",
+        "analysisType": "prioritize_improvements",
+        "priorityFindings": [
+          {
+            "id": "missing-tests",
+            "severity": "high",
+            "title": "No automated test suite is present",
+            "details": "The repository has runtime logic for queueing, goals, events, and agents but no tests directory or verification harness."
+          },
+          {
+            "id": "single-process-queue",
+            "severity": "medium",
+            "title": "Queue persistence is local and single-process",
+            "details": "Task and goal persistence are JSON-file based, which is simple but not safe for concurrent workers or cross-process coordination."
+          },
+          {
+            "id": "agent-contract-growth",
+            "severity": "medium",
+            "title": "Agent contract is growing without versioning",
+            "details": "The context now carries queue, event bus, logger, registry, memory, and compatibility fields, but there is no explicit versioned interface for future agents."
+          }
+        ],
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "priority",
+            "title": "No automated test suite is present",
+            "reason": "Marked high severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Queue persistence is local and single-process",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Agent contract is growing without versioning",
+            "reason": "Marked medium severity during critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.432Z",
+      "startedAt": "2026-03-11T17:01:31.496Z",
+      "completedAt": "2026-03-11T17:01:31.503Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491432-d55a24",
+      "type": "decompose_recommendation",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491427-0906f5",
+        "analysisType": "prioritize_improvements",
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "priority",
+            "title": "No automated test suite is present",
+            "reason": "Marked high severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Queue persistence is local and single-process",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Agent contract is growing without versioning",
+            "reason": "Marked medium severity during critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.432Z",
+      "startedAt": "2026-03-11T17:01:31.510Z",
+      "completedAt": "2026-03-11T17:01:31.517Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491450-48a33f",
+      "type": "create_proposal",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491447-66a8b0",
+        "analysisType": "prioritize_improvements",
+        "priorityFindings": [
+          {
+            "id": "missing-typescript",
+            "severity": "medium",
+            "title": "Runtime contracts are untyped",
+            "details": "The runtime uses JavaScript/CommonJS without a TypeScript contract for agent context, events, tasks, and goal records."
+          },
+          {
+            "id": "missing-tests",
+            "severity": "high",
+            "title": "No automated test suite is present",
+            "details": "The repository has runtime logic for queueing, goals, events, and agents but no tests directory or verification harness."
+          },
+          {
+            "id": "single-process-queue",
+            "severity": "medium",
+            "title": "Queue persistence is local and single-process",
+            "details": "Task and goal persistence are JSON-file based, which is simple but not safe for concurrent workers or cross-process coordination."
+          },
+          {
+            "id": "agent-contract-growth",
+            "severity": "medium",
+            "title": "Agent contract is growing without versioning",
+            "details": "The context now carries queue, event bus, logger, registry, memory, and compatibility fields, but there is no explicit versioned interface for future agents."
+          }
+        ],
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Define a stable versioned agent context and event contract.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Separate persistence, orchestration, and agent-facing APIs into clearer modules.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "priority",
+            "title": "Runtime contracts are untyped",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "No automated test suite is present",
+            "reason": "Marked high severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Queue persistence is local and single-process",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Agent contract is growing without versioning",
+            "reason": "Marked medium severity during critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.450Z",
+      "startedAt": "2026-03-11T17:01:31.522Z",
+      "completedAt": "2026-03-11T17:01:31.530Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248491450-081b0c",
+      "type": "decompose_recommendation",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248491447-66a8b0",
+        "analysisType": "prioritize_improvements",
+        "recommendedActions": [
+          {
+            "type": "action",
+            "title": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Define a stable versioned agent context and event contract.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "action",
+            "title": "Separate persistence, orchestration, and agent-facing APIs into clearer modules.",
+            "reason": "Came from the upstream DevAgent analysis and survived critique."
+          },
+          {
+            "type": "priority",
+            "title": "Runtime contracts are untyped",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "No automated test suite is present",
+            "reason": "Marked high severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Queue persistence is local and single-process",
+            "reason": "Marked medium severity during critique."
+          },
+          {
+            "type": "priority",
+            "title": "Agent contract is growing without versioning",
+            "reason": "Marked medium severity during critique."
+          }
+        ]
+      },
+      "createdAt": "2026-03-11T17:01:31.450Z",
+      "startedAt": "2026-03-11T17:01:31.535Z",
+      "completedAt": "2026-03-11T17:01:31.543Z"
+    }
+  ],
+  "failed": []
+}

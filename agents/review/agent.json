@@ -1,0 +1,9 @@
+{
+  "id": "review",
+  "name": "ReviewAgent",
+  "description": "Reviews completed execution sessions, validates implementation completeness, and recommends follow-up actions.",
+  "capabilities": [
+    "review_execution",
+    "validate_implementation"
+  ]
+}

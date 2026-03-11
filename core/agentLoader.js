@@ -14,25 +14,29 @@ async function loadAgents(rootDir) {
   for (const directoryName of agentDirectories) {
     const agentDir = path.join(absoluteRoot, directoryName);
     const agentModulePath = path.join(agentDir, "agent.js");
+    const agentManifestPath = path.join(agentDir, "agent.json");
 
     if (!(await fileExists(agentModulePath))) {
       continue;
     }
 
     const agentModule = require(agentModulePath);
+    const manifest = (await fileExists(agentManifestPath))
+      ? JSON.parse(await fs.readFile(agentManifestPath, "utf8"))
+      : {};
     validateAgentModule(directoryName, agentModule);
 
     agents.push({
-      id: directoryName,
-      name: agentModule.name,
-      description: agentModule.description,
-      capabilities: Array.isArray(agentModule.capabilities)
-        ? agentModule.capabilities
-        : [directoryName],
+      id: manifest.id || directoryName,
+      name: agentModule.name || manifest.name,
+      description: agentModule.description || manifest.description,
+      capabilities: resolveCapabilities(directoryName, manifest, agentModule),
       sourceDir: agentDir,
       run: agentModule.run,
+      subscribe: typeof agentModule.subscribe === "function" ? agentModule.subscribe : null,
       onHeartbeat:
-        typeof agentModule.onHeartbeat === "function" ? agentModule.onHeartbeat : null
+        typeof agentModule.onHeartbeat === "function" ? agentModule.onHeartbeat : null,
+      metadata: manifest.metadata || {}
     });
   }
 
@@ -64,6 +68,18 @@ function validateAgentModule(agentId, agentModule) {
   if (typeof agentModule.run !== "function") {
     throw new TypeError(`Agent "${agentId}" must export "run(task, context)".`);
   }
+}
+
+function resolveCapabilities(agentId, manifest, agentModule) {
+  if (Array.isArray(agentModule.capabilities) && agentModule.capabilities.length > 0) {
+    return agentModule.capabilities;
+  }
+
+  if (Array.isArray(manifest.capabilities) && manifest.capabilities.length > 0) {
+    return manifest.capabilities;
+  }
+
+  return [agentId];
 }
 
 module.exports = { loadAgents };

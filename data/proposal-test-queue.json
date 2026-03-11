@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:57:56.531Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "proposal-dev-source",
+      "type": "suggest_improvement",
+      "targetAgentId": "dev",
+      "payload": null,
+      "createdAt": "2026-03-11T16:57:56.417Z",
+      "startedAt": "2026-03-11T16:57:56.417Z",
+      "completedAt": "2026-03-11T16:57:56.432Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276431-63334b",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "sourceAnalysisTaskId": "proposal-dev-source",
+            "sourceMemoryId": "memory-1773248276428-3b4feb"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:57:56.431Z",
+      "startedAt": "2026-03-11T16:57:56.442Z",
+      "completedAt": "2026-03-11T16:57:56.450Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276431-2b4c78",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "sourceAnalysisTaskId": "proposal-dev-source",
+            "sourceMemoryId": "memory-1773248276428-3b4feb"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:57:56.431Z",
+      "startedAt": "2026-03-11T16:57:56.457Z",
+      "completedAt": "2026-03-11T16:57:56.461Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276431-d7f4d1",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "sourceAnalysisTaskId": "proposal-dev-source",
+            "sourceMemoryId": "memory-1773248276428-3b4feb"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:57:56.431Z",
+      "startedAt": "2026-03-11T16:57:56.469Z",
+      "completedAt": "2026-03-11T16:57:56.471Z"
+    },
+    {
+      "status": "completed",
+      "id": "proposal-critic-source",
+      "type": "critique_analysis",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248276428-3b4feb"
+      },
+      "createdAt": "2026-03-11T16:57:56.442Z",
+      "startedAt": "2026-03-11T16:57:56.479Z",
+      "completedAt": "2026-03-11T16:57:56.486Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276450-5b0f13",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+        "sourceAnalysisTaskId": "proposal-dev-source",
+        "sourceMemoryId": "memory-1773248276428-3b4feb",
+        "sourceTaskId": "task-1773248276431-63334b"
+      },
+      "createdAt": "2026-03-11T16:57:56.450Z",
+      "startedAt": "2026-03-11T16:57:56.489Z",
+      "completedAt": "2026-03-11T16:57:56.498Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276460-a3ed22",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+        "sourceAnalysisTaskId": "proposal-dev-source",
+        "sourceMemoryId": "memory-1773248276428-3b4feb",
+        "sourceTaskId": "task-1773248276431-2b4c78"
+      },
+      "createdAt": "2026-03-11T16:57:56.460Z",
+      "startedAt": "2026-03-11T16:57:56.502Z",
+      "completedAt": "2026-03-11T16:57:56.505Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248276471-37c7d9",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+        "sourceAnalysisTaskId": "proposal-dev-source",
+        "sourceMemoryId": "memory-1773248276428-3b4feb",
+        "sourceTaskId": "task-1773248276431-d7f4d1"
+      },
+      "createdAt": "2026-03-11T16:57:56.471Z",
+      "startedAt": "2026-03-11T16:57:56.511Z",
+      "completedAt": "2026-03-11T16:57:56.514Z"
+    },
+    {
+      "status": "completed",
+      "id": "proposal-agent-task",
+      "type": "create_proposal",
+      "targetAgentId": "proposal",
+      "payload": {
+        "sourceMemoryId": "memory-1773248276482-b1860e"
+      },
+      "createdAt": "2026-03-11T16:57:56.489Z",
+      "startedAt": "2026-03-11T16:57:56.519Z",
+      "completedAt": "2026-03-11T16:57:56.527Z"
+    }
+  ],
+  "failed": []
+}

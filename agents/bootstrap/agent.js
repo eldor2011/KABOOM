@@ -7,11 +7,17 @@ module.exports = {
   description: "Monitors runtime health and checks the task queue for pending work.",
   capabilities: ["bootstrap", "coordinate"],
 
+  subscribe(context) {
+    context.eventBus.on("budget_created", (payload) => {
+      context.logger.info(`observed budget_created for project ${payload.projectId}`);
+    });
+  },
+
   async run(task, context) {
     const queueStats = context.orchestrator.queue.getStats();
 
-    console.log(
-      `[bootstrap] received task ${task.id} (${task.type}); pending=${queueStats.pending} active=${queueStats.active}`
+    context.logger.info(
+      `received task ${task.id} (${task.type}); pending=${queueStats.pending} active=${queueStats.active}`
     );
 
     return {
@@ -33,8 +39,8 @@ module.exports = {
     lastHeartbeatLogAt = beatTime;
 
     const queueStats = context.orchestrator.queue.getStats();
-    console.log(
-      `[bootstrap] heartbeat ${beat.sequence} at ${beat.timestamp}; checking tasks pending=${queueStats.pending} active=${queueStats.active}`
+    context.logger.info(
+      `heartbeat ${beat.sequence} at ${beat.timestamp}; checking tasks pending=${queueStats.pending} active=${queueStats.active}`
     );
 
     return {

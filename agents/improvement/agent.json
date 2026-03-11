@@ -1,0 +1,6 @@
+{
+  "id": "improvement",
+  "name": "ImprovementPipelineAgent",
+  "description": "Summarizes self-improvement pipeline activity and reports readiness for Codex execution.",
+  "capabilities": ["summarize_improvement_pipeline", "inspect_improvement_readiness"]
+}

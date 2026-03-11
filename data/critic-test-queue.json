@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:54:29.717Z",
+  "pending": [
+    {
+      "status": "queued",
+      "id": "task-1773248069682-602cc3",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+        "sourceAnalysisTaskId": "critic-dev-source",
+        "sourceMemoryId": "memory-1773248069664-e58603",
+        "sourceTaskId": "task-1773248069666-37c9e3"
+      },
+      "createdAt": "2026-03-11T16:54:29.682Z"
+    },
+    {
+      "status": "queued",
+      "id": "task-1773248069692-cad607",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+        "sourceAnalysisTaskId": "critic-dev-source",
+        "sourceMemoryId": "memory-1773248069664-e58603",
+        "sourceTaskId": "task-1773248069666-efb316"
+      },
+      "createdAt": "2026-03-11T16:54:29.692Z"
+    },
+    {
+      "status": "queued",
+      "id": "task-1773248069700-fb2b86",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+        "sourceAnalysisTaskId": "critic-dev-source",
+        "sourceMemoryId": "memory-1773248069664-e58603",
+        "sourceTaskId": "task-1773248069666-7c073f"
+      },
+      "createdAt": "2026-03-11T16:54:29.700Z"
+    }
+  ],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "critic-dev-source",
+      "type": "suggest_improvement",
+      "targetAgentId": "dev",
+      "payload": null,
+      "createdAt": "2026-03-11T16:54:29.655Z",
+      "startedAt": "2026-03-11T16:54:29.656Z",
+      "completedAt": "2026-03-11T16:54:29.667Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248069666-37c9e3",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "sourceAnalysisTaskId": "critic-dev-source",
+            "sourceMemoryId": "memory-1773248069664-e58603"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:54:29.666Z",
+      "startedAt": "2026-03-11T16:54:29.676Z",
+      "completedAt": "2026-03-11T16:54:29.682Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248069666-efb316",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "sourceAnalysisTaskId": "critic-dev-source",
+            "sourceMemoryId": "memory-1773248069664-e58603"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:54:29.666Z",
+      "startedAt": "2026-03-11T16:54:29.689Z",
+      "completedAt": "2026-03-11T16:54:29.692Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248069666-7c073f",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "sourceAnalysisTaskId": "critic-dev-source",
+            "sourceMemoryId": "memory-1773248069664-e58603"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:54:29.666Z",
+      "startedAt": "2026-03-11T16:54:29.698Z",
+      "completedAt": "2026-03-11T16:54:29.700Z"
+    },
+    {
+      "status": "completed",
+      "id": "critic-analysis-task",
+      "type": "critique_analysis",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248069664-e58603"
+      },
+      "createdAt": "2026-03-11T16:54:29.676Z",
+      "startedAt": "2026-03-11T16:54:29.708Z",
+      "completedAt": "2026-03-11T16:54:29.714Z"
+    }
+  ],
+  "failed": []
+}

@@ -13,6 +13,14 @@ module.exports = {
   ],
 
   async run(task, context) {
-    return budgetAgent.handleTask(task, context);
+    const result = await budgetAgent.handleTask(task, context);
+
+    await context.eventBus.emit("budget_created", {
+      projectId: task.payload?.projectId || task.id,
+      taskId: task.id,
+      budget: result.budget
+    });
+
+    return result;
   }
 };

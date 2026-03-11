@@ -1,0 +1,11 @@
+{
+  "id": "codexexecutor",
+  "name": "CodexExecutorAgent",
+  "description": "Starts Codex execution sessions, tracks implementation lifecycle, and updates job state.",
+  "capabilities": [
+    "start_codex_execution",
+    "mark_job_implemented",
+    "mark_job_failed",
+    "reject_codex_job"
+  ]
+}

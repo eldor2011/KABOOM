@@ -1,0 +1,6 @@
+{
+  "id": "critic",
+  "name": "CriticAgent",
+  "description": "Reviews DevAgent outputs, prioritizes findings, filters low-value suggestions, and produces structured recommendations.",
+  "capabilities": ["critique_analysis", "prioritize_improvements"]
+}

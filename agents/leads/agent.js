@@ -1,7 +1,12 @@
 module.exports = {
   name: "LeadAgent",
   description: "Handles lead discovery, qualification, and follow-up tasks.",
-  capabilities: ["lead-qualify", "lead-followup"],
+  capabilities: [
+    "lead-qualify",
+    "lead-followup",
+    "search_leads",
+    "store_leads"
+  ],
 
   async run(task, context) {
     return {

@@ -1,0 +1,6 @@
+{
+  "id": "planner",
+  "name": "PlannerAgent",
+  "description": "Receives high-level goals, decomposes them into executable tasks, and enqueues them.",
+  "capabilities": ["goal", "planning"]
+}

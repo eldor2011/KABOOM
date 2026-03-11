@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:58:36.471Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "dev-critic-test",
+      "type": "suggest_improvement",
+      "targetAgentId": "dev",
+      "payload": null,
+      "createdAt": "2026-03-11T16:58:36.433Z",
+      "startedAt": "2026-03-11T16:58:36.434Z",
+      "completedAt": "2026-03-11T16:58:36.448Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773248316447-a0baaf",
+      "type": "prioritize_improvements",
+      "targetAgentId": "critic",
+      "payload": {
+        "sourceMemoryId": "memory-1773248316443-72ea08",
+        "analysisType": "suggest_improvement"
+      },
+      "createdAt": "2026-03-11T16:58:36.447Z",
+      "startedAt": "2026-03-11T16:58:36.458Z",
+      "completedAt": "2026-03-11T16:58:36.465Z"
+    }
+  ],
+  "failed": []
+}

@@ -6,7 +6,13 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "watch": "node index.js --watch"
+    "watch": "node index.js --watch",
+    "goal": "node scripts/create-goal.js",
+    "codex:start": "node scripts/start-codex-execution.js",
+    "codex:implemented": "node scripts/mark-codex-implemented.js",
+    "codex:failed": "node scripts/mark-codex-failed.js",
+    "codex:reject": "node scripts/reject-codex-job.js",
+    "verify:planner-fallback": "node scripts/verify-planner-fallback.js"
   },
   "engines": {
     "node": ">=18"

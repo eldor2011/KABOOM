@@ -68,9 +68,19 @@ Runs a timer-based liveness loop.
 Coordinates the system.
 
 - Registers discovered agents
+- Passes the shared event bus into agent context
 - Starts the queue and heartbeat loop
 - Accepts tasks from callers
 - Resolves agents and invokes their `run(task, context)` function
+
+### `core/EventBus.js`
+
+Provides a simple in-memory event system.
+
+- Supports multiple handlers per event
+- Exposes `register(eventName, handler)` and `emit(eventName, payload)`
+- Also supports `on(eventName, handler)` as an alias
+- Is shared across all agents through the orchestrator context
 
 ## Execution flow
 
@@ -93,6 +103,9 @@ agents/ -> agentLoader -> AgentRegistry
 module.exports = {
   name: "AgentName",
   description: "What this agent does.",
+  subscribe(context) {
+    context.eventBus.on("some_event", () => {});
+  },
   async run(task, context) {
     return {};
   }

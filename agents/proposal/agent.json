@@ -1,0 +1,6 @@
+{
+  "id": "proposal",
+  "name": "ProposalAgent",
+  "description": "Transforms prioritized recommendations into executable proposals with small, implementation-ready tasks.",
+  "capabilities": ["create_proposal", "decompose_recommendation"]
+}

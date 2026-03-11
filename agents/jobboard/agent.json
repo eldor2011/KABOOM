@@ -1,0 +1,6 @@
+{
+  "id": "jobboard",
+  "name": "JobBoardAgent",
+  "description": "Lists Codex-ready jobs, filters duplicates or blocked work, and highlights the best next jobs for execution.",
+  "capabilities": ["list_codex_jobs", "summarize_job_board", "rank_implementation_jobs", "export_codex_brief", "select_best_codex_job"]
+}

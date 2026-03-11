@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "updatedAt": "2026-03-11T16:47:43.341Z",
+  "pending": [],
+  "active": [],
+  "completed": [
+    {
+      "status": "completed",
+      "id": "dev-actionable-test",
+      "type": "suggest_improvement",
+      "targetAgentId": "dev",
+      "payload": null,
+      "createdAt": "2026-03-11T16:47:43.088Z",
+      "startedAt": "2026-03-11T16:47:43.088Z",
+      "completedAt": "2026-03-11T16:47:43.135Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663133-c2d9e2",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+            "sourceAnalysisTaskId": "dev-actionable-test",
+            "sourceMemoryId": "memory-1773247663128-e48a53"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:47:43.133Z",
+      "startedAt": "2026-03-11T16:47:43.168Z",
+      "completedAt": "2026-03-11T16:47:43.174Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663134-13dab2",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+            "sourceAnalysisTaskId": "dev-actionable-test",
+            "sourceMemoryId": "memory-1773247663128-e48a53"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:47:43.134Z",
+      "startedAt": "2026-03-11T16:47:43.189Z",
+      "completedAt": "2026-03-11T16:47:43.193Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663134-5948e5",
+      "type": "create_followup_task",
+      "targetAgentId": "execution",
+      "payload": {
+        "task": {
+          "type": "analyze_goal",
+          "targetAgentId": "planner",
+          "payload": {
+            "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+            "sourceAnalysisTaskId": "dev-actionable-test",
+            "sourceMemoryId": "memory-1773247663128-e48a53"
+          }
+        }
+      },
+      "createdAt": "2026-03-11T16:47:43.134Z",
+      "startedAt": "2026-03-11T16:47:43.207Z",
+      "completedAt": "2026-03-11T16:47:43.211Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663174-19f56a",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create smoke tests for queue persistence, goal creation, event emission, and agent loading.",
+        "sourceAnalysisTaskId": "dev-actionable-test",
+        "sourceMemoryId": "memory-1773247663128-e48a53",
+        "sourceTaskId": "task-1773247663133-c2d9e2"
+      },
+      "createdAt": "2026-03-11T16:47:43.174Z",
+      "startedAt": "2026-03-11T16:47:43.219Z",
+      "completedAt": "2026-03-11T16:47:43.226Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663193-123d7c",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Create an incremental migration plan for core runtime contracts and agent interfaces.",
+        "sourceAnalysisTaskId": "dev-actionable-test",
+        "sourceMemoryId": "memory-1773247663128-e48a53",
+        "sourceTaskId": "task-1773247663134-13dab2"
+      },
+      "createdAt": "2026-03-11T16:47:43.193Z",
+      "startedAt": "2026-03-11T16:47:43.233Z",
+      "completedAt": "2026-03-11T16:47:43.237Z"
+    },
+    {
+      "status": "completed",
+      "id": "task-1773247663210-bdf28f",
+      "type": "analyze_goal",
+      "targetAgentId": "planner",
+      "payload": {
+        "goal": "Assess whether JSON persistence remains sufficient or whether SQLite/Redis should back tasks and goals.",
+        "sourceAnalysisTaskId": "dev-actionable-test",
+        "sourceMemoryId": "memory-1773247663128-e48a53",
+        "sourceTaskId": "task-1773247663134-5948e5"
+      },
+      "createdAt": "2026-03-11T16:47:43.210Z",
+      "startedAt": "2026-03-11T16:47:43.258Z",
+      "completedAt": "2026-03-11T16:47:43.320Z"
+    }
+  ],
+  "failed": []
+}
