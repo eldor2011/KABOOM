@@ -4,7 +4,7 @@ This repository now includes a small Node.js runtime for a modular multi-agent s
 
 ## What is included
 
-- Agent discovery from the [`agents`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents) folder
+- Agent discovery from the [`agents`](./agents) folder
 - A simple in-memory task queue
 - A heartbeat loop for liveness tracking
 - A basic orchestrator that assigns tasks to agents
@@ -28,7 +28,6 @@ src/
   loaders/
     agentLoader.js
   index.js
-AGENTS.md
 SYSTEM_ARCHITECTURE.md
 ```
 
@@ -65,7 +64,7 @@ module.exports = {
 };
 ```
 
-The bootstrap agent now includes a real [`handler.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/bootstrap/handler.js) that:
+The bootstrap agent now includes a real [`handler.js`](./agents/bootstrap/handler.js) that:
 
 - Logs its own heartbeat every 30 seconds
 - Checks queue state on each logged heartbeat
@@ -73,7 +72,7 @@ The bootstrap agent now includes a real [`handler.js`](/c:/Users/X1/OneDrive%20-
 
 You can override the 30-second log cadence for local testing with `BOOTSTRAP_HEARTBEAT_LOG_MS`.
 
-The budget agent is implemented with [`BudgetAgent.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/BudgetAgent.js) and registered automatically through [`agent.json`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/agent.json) plus [`handler.js`](/c:/Users/X1/OneDrive%20-%20Diogo%20Bras%20unip.%20lda%20(1)/Ambiente%20de%20Trabalho/KABOOM/agents/budget/handler.js). It is responsible for:
+The budget agent is implemented with [`BudgetAgent.js`](./agents/budget/BudgetAgent.js) and registered automatically through [`agent.json`](./agents/budget/agent.json) plus [`handler.js`](./agents/budget/handler.js). It is responsible for:
 
 - Generating renovation budgets
 - Calculating quantities from room dimensions and openings
